@@ -16,6 +16,14 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v5
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Test portal and local MCP bridge
+        run: node --test tests/*.test.cjs
+
       - name: Set up Python
         uses: actions/setup-python@v6
         with:

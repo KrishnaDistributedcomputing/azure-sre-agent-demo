@@ -47,6 +47,24 @@ configured capabilities from illustrative workflows. On small screens, scroll
 the diagrams horizontally. Captions and usage guidance remain available if
 diagram rendering is unavailable.
 
+### Use a local LLM assistant
+
+The reliability dashboard also offers an opt-in local Ollama assistant.
+Your browser sends questions directly to a downloaded model on your computer;
+the Azure backend does not proxy them. It has no Azure tools and does not
+automatically receive live telemetry. You can preview and opt in to sharing a
+static scenario guide. Follow the [local setup and privacy guide](local-llm-assistant.md)
+for model installation, exact-origin CORS, browser permissions, and limitations.
+
+### Ask the native Agent through MCP
+
+Use the dashboard's [SRE Agent MCP section](https://sredemo-be3wpifmuf.azurewebsites.net/api/portal#native-sre-mcp)
+to ask the actual Azure SRE Agent rather than the local Ollama model.
+It requires a local, paired bridge and your Azure CLI sign-in. Each explicit
+question creates a native conversation thread; no automatic model-to-tool
+delegation or action approval is enabled. Follow the [MCP setup guide](sre-agent-mcp.md)
+for authentication, pairing, permissions, costs, and cancellation limitations.
+
 ### Configure the Agent's application context
 
 The [illustrated GitHub walkthrough](sre-agent-configuration-and-skills.md)

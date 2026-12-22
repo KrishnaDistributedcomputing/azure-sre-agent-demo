@@ -181,6 +181,27 @@ check, revised cost assumptions, validation, response, and teardown guidance.
 The managed identity has Log Analytics Reader access only on the demo workspace.
 The API caches query results for 60 seconds to limit query volume and cost.
 
+## Local LLM assistant
+
+The portal includes an opt-in [local AI assistant](https://sredemo-be3wpifmuf.azurewebsites.net/api/portal#local-assistant)
+using a downloaded Ollama model such as `llama3.2:3b`. Your browser connects
+directly to loopback Ollama; the Azure backend does not receive the prompts.
+No Azure tools are attached, and live telemetry is not automatically shared.
+See [local setup, privacy boundaries, and troubleshooting](docs/local-llm-assistant.md).
+Existing native SRE Agent and hosting charges are unaffected.
+
+## Ask the native SRE Agent through MCP
+
+The portal also provides [Ask SRE Agent via MCP](https://sredemo-be3wpifmuf.azurewebsites.net/api/portal#native-sre-mcp).
+A paired loopback-only bridge uses Microsoft's Azure MCP Server and your Azure
+CLI sign-in to ask the existing `msdn-sre-agent` questions. Only native thread
+creation and thread reads are exposed, with no approval or autonomous-operation
+MCP tools. Native Agent charges still apply.
+
+See [local MCP bridge setup and safeguards](docs/sre-agent-mcp.md).
+The local bridge is not deployed to the public Function App, and native answers
+are not automatically sent to Ollama.
+
 ## Cost boundary
 
 The $100 limit applies only to this 30-day evaluation design. The minimum
